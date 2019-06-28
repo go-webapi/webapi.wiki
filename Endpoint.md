@@ -5,11 +5,11 @@
 ### Body & Query
 The controller provides automatic serialization and deserialization, and the structure in the node will be serialized according to the query processing. The structure reference will be read from the body.
 
-> If you set a body param, the body of request will be read by default. You can access `Controller.Context().Body()` to get it(not for manual reading).
+> If you set a body param, the body of request will be read by default if `Content-Type` indicated an existed deserialiser. You can access `Controller.Context().Body()` to get it(not for manual reading).
 
 In general, the built-in JSON serializer will be called without special customization serialization and deserialization. The node with the body set at the same time is registered as the POST method by default, and vice versa. If you need to set it manually, you need to write all the private fields that are expected to support RESTful methods starting with method to the parameters of the body or query.
 
-If you need to manually set up a private serializer, see the Host Host section for the Serializer.
+If you need to manually set up a private serialiser and deserialiser, see the Hook#Serialiser.
 
 ### URI
 In general, the controller's registered domain is its name itself. The general rules are:
