@@ -61,9 +61,7 @@ This method will be registered as `/passage/{digits}/` and `/passage/{digits}/in
 *Fragment 2*
 ```go
 func (controller *passage) Save(operation string, body *struct {
-    methodGET struct{}
-    methodPUT struct{}
-    controller.Article
+    controller.Article `options:"get,put"`
 }) {
     //db operation
     controller.Reply(http.StatusAccepted)
